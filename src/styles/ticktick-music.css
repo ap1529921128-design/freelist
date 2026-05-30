@@ -1,0 +1,242 @@
+/* ===== Music Player Styles ===== */
+
+/* Search */
+.music-search {
+  margin-bottom: 8px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.music-search-input {
+  padding-left: 36px;
+  background: var(--bg-card);
+}
+
+/* Content area */
+.music-content {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 200px;
+}
+
+/* Song Items */
+.music-song-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.music-song-item:last-child {
+  border-bottom: none;
+}
+
+.music-song-item:hover {
+  background: var(--bg-overlay);
+}
+
+.music-song-item.active {
+  background: rgba(44, 36, 32, 0.08);
+  border-left: 2px solid var(--accent-focus);
+}
+
+.music-song-cover {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+}
+
+.music-song-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-song-name {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-song-artist {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
+}
+
+.music-song-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.music-song-duration {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.music-add-btn {
+  opacity: 0.5;
+  transition: opacity var(--transition-fast);
+}
+
+.music-song-item:hover .music-add-btn {
+  opacity: 1;
+}
+
+/* Now Playing Bar */
+.music-now-playing {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 12px 16px;
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.music-player-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.music-player-cover {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--bg-elevated);
+}
+
+.music-player-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.music-player-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-player-artist {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+/* Progress Bar */
+.music-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.music-time {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  min-width: 32px;
+}
+
+.music-progress-track {
+  flex: 1;
+  height: 4px;
+  background: var(--border-subtle);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+}
+
+.music-progress-fill {
+  height: 100%;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: width 0.1s linear;
+}
+
+/* Player Controls */
+.music-player-controls {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.music-player-controls .btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.music-player-controls .btn-icon.active {
+  background: var(--text-primary);
+  color: var(--bg-card);
+}
+
+/* Volume */
+.music-volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+.music-volume-slider {
+  flex: 1;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--border-subtle);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.music-volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  border: 2px solid var(--bg-card);
+  cursor: pointer;
+}
+
+/* Panel override for music */
+.music-panel {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

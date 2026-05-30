@@ -1,0 +1,119 @@
+@import "tailwindcss";
+
+/* ─── Swiss International Design Tokens ─── */
+:root {
+  --paper: #fafaf8;
+  --ink: #0a0a0a;
+  --grey-1: #f0f0ee;
+  --grey-2: #d4d4d2;
+  --grey-3: #737373;
+  --accent: #002FA7;
+  --accent-on: #ffffff;
+  --positive: #2e6b4f;
+  --warning: #d4a04a;
+  --danger: #c43a31;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+}
+
+/* ─── Dark mode (Midnight Ink inspired) ─── */
+.dark {
+  --paper: #0e0d0c;
+  --ink: #ece2cf;
+  --grey-1: #1a1714;
+  --grey-2: #2a2622;
+  --grey-3: #736b5e;
+  --accent: #d4a04a;
+  --accent-on: #0e0d0c;
+}
+
+/* ─── Base Styles ─── */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  transition: background .2s, color .2s;
+}
+
+/* ─── Typography Scale ─── */
+.t-hero  { font-size: 72px; font-weight: 200; letter-spacing: -.01em; line-height: .95; }
+.t-display { font-size: 48px; font-weight: 250; letter-spacing: -.005em; }
+.t-h1    { font-size: 28px; font-weight: 300; }
+.t-h2    { font-size: 20px; font-weight: 400; }
+.t-body  { font-size: 15px; font-weight: 400; line-height: 1.5; }
+.t-mono  { font-family: 'JetBrains Mono', 'SF Mono', monospace; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+.t-label { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.t-meta  { font-size: 12px; font-weight: 400; color: var(--grey-3); }
+
+/* ─── Swiss Hairline Rules ─── */
+.hairline-b { border-bottom: 1px solid var(--grey-2); }
+.hairline-t { border-top: 1px solid var(--grey-2); }
+.hairline-r { border-right: 1px solid var(--grey-2); }
+.hairline-l { border-left: 1px solid var(--grey-2); }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--grey-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--grey-3); }
+
+/* ─── Animations ─── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.animate-fade-in { animation: fadeIn .2s ease-out; }
+.animate-slide-in { animation: slideIn .2s ease-out; }
+
+/* ─── Bottom Navigation ─── */
+.freelist-bottom-nav {
+  display: flex;
+  border-top: 1px solid var(--grey-2);
+  background: var(--paper);
+  flex-shrink: 0;
+}
+
+.freelist-nav-btn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 0 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--grey-3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color .15s;
+  font-family: inherit;
+}
+
+.freelist-nav-btn.active {
+  color: var(--accent);
+}
+
+.freelist-nav-btn:hover {
+  color: var(--ink);
+}
+
+/* ─── ticktick topbar inside freelist ─── */
+.freelist-topbar {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px !important;
+  border-bottom: 1px solid var(--grey-2) !important;
+  background: var(--paper) !important;
+}

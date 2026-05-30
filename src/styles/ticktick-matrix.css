@@ -1,0 +1,218 @@
+/* ===== Eisenhower Matrix Styles ===== */
+
+/* Matrix Board - 2x2 Grid */
+.matrix-board {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+/* Quadrant */
+.quadrant {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: border-color var(--transition-fast);
+}
+
+.quadrant-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.quadrant-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-secondary);
+}
+
+.quadrant-count {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.quadrant-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.quadrant.empty {
+  border-style: dashed;
+  border-color: var(--border-subtle);
+}
+
+/* Quadrant Color Accents */
+.quadrant-urgent-important {
+  border-left: 3px solid var(--accent-urgent);
+}
+
+.quadrant-urgent-important .quadrant-label {
+  color: var(--accent-urgent);
+}
+
+.quadrant-not-urgent-important {
+  border-left: 3px solid var(--accent-focus);
+}
+
+.quadrant-not-urgent-important .quadrant-label {
+  color: var(--accent-focus);
+}
+
+.quadrant-urgent-not-important {
+  border-left: 3px solid var(--accent-warm);
+}
+
+.quadrant-urgent-not-important .quadrant-label {
+  color: var(--accent-warm);
+}
+
+.quadrant-not-urgent-not-important {
+  border-left: 3px solid var(--accent-quiet);
+}
+
+.quadrant-not-urgent-not-important .quadrant-label {
+  color: var(--accent-quiet);
+}
+
+/* Task Card */
+.task-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 8px;
+  background: var(--bg-body);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  cursor: grab;
+  transition: all var(--transition-fast);
+  position: relative;
+  group: true;
+}
+
+.task-card:hover {
+  border-color: var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.completed {
+  opacity: 0.5;
+}
+
+.task-card.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.task-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-medium);
+  border-radius: 50%;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  background: transparent;
+  padding: 0;
+}
+
+.task-checkbox:hover {
+  border-color: var(--text-secondary);
+}
+
+.task-checkbox.checked {
+  background: var(--accent-focus);
+  border-color: var(--accent-focus);
+}
+
+.task-checkbox.checked::after {
+  content: '✓';
+  color: var(--bg-card);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.task-text {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+  flex: 1;
+  word-break: break-word;
+}
+
+.task-delete {
+  opacity: 0;
+  width: 18px;
+  height: 18px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: opacity var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 0;
+  font-size: 0.8rem;
+}
+
+.task-card:hover .task-delete {
+  opacity: 1;
+}
+
+.task-delete:hover {
+  color: var(--accent-urgent);
+}
+
+/* Add Task Form */
+.add-task-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+}
+
+.add-task-form .input {
+  flex: 1;
+}
+
+/* Drop Zone Highlight */
+.quadrant.drag-over {
+  border-color: var(--text-primary);
+  background: var(--bg-overlay);
+}
+
+/* Compact view for small screens */
+@media (max-width: 400px) {
+  .matrix-board {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .quadrant {
+    min-height: 100px;
+  }
+}
